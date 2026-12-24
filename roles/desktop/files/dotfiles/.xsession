@@ -7,5 +7,5 @@
 # INSTEAD CHANGE THIS FILE IN THE ANSIBLE REPOSITORY.
 
 
-xrdb -merge .Xresources
+xrdb -merge "$HOME/.Xresources"
 exec bspwm

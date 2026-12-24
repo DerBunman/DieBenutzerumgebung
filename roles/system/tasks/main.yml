@@ -2,74 +2,68 @@
 ---
 - name: "Setup apt and upgrade"
   block:
-    - name: "Install aptitude, figlet, software-properties-common and zsh using apt"
-      apt:
+    - name: "Install aptitude, figlet, software-properties-common, locales and zsh using apt"
+      ansible.builtin.apt:
         name:
           - aptitude
           # figlet is needed for the motd task
           - figlet
           # zsh is needed for the users task
           - zsh
+          # locales is needed for the locale task
+          - locales
+          # procps provides free/uptime used in the motd template
+          - procps
           # software-properties-common is needed to manage repos
           - software-properties-common
-        state: latest
-        update_cache: yes
-        force_apt_get: yes
-        autoclean: yes
-        autoremove: yes
+        state: present
+        update_cache: true
+        force_apt_get: true
+        autoclean: true
+        autoremove: true
       tags:
         - upgrade
 
-#    - name: "Adding non-free repository"
-#      shell: "apt-add-repository non-free"
-#      when: ansible_distribution == "Debian"
-#      tags:
-#        - upgrade
-
-#    - name: "Adding universe repository"
-#      shell: "apt-add-repository universe"
-#      when: ansible_distribution == "Ubuntu"
-#      tags:
-#        - upgrade
-
     - name: Upgrade system using apt
-      apt:
-        update_cache: yes
+      ansible.builtin.apt:
+        update_cache: true
         upgrade: full
       tags:
         - upgrade
 
     - name: "Setup locales"
-      include: locales.yml
-      tags: locales
+      ansible.builtin.import_tasks: locales.yml
+      tags:
+        - locales
 
     - name: "Check that /etc/ssh/sshd_config exists"
-      stat:
+      ansible.builtin.stat:
         path: /etc/ssh/sshd_config
-      register: stat_result
+      register: system_sshd_config_stat
 
     - name: "Disallow root SSH access"
-      lineinfile:
-        dest=/etc/ssh/sshd_config
-        regexp="^PermitRootLogin"
-        line="PermitRootLogin no"
-        state=present
-      notify: restart_ssh
-      when: stat_result.stat.exists == True
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^PermitRootLogin"
+        line: "PermitRootLogin no"
+        state: present
+      notify: "Restart SSH"
+      when: system_sshd_config_stat.stat.exists
 
     - name: "Setup motd"
-      import_tasks: motd.yml
+      ansible.builtin.import_tasks: motd.yml
 
     - name: "Rename network interfaces (reboot needed when changed)"
-      lineinfile:
+      ansible.builtin.lineinfile:
         path: /etc/udev/rules.d/70-persistent-net.rules
         state: present
-        create: yes
+        create: true
+        mode: "0644"
         regexp: '{{ dev.mac }}'
         line: 'SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="{{ dev.mac }}", NAME="{{ dev.name }}"'
-      loop: "{{ ifrename }}"
+      loop: "{{ ifrename | default([], true) }}"
       loop_control:
         loop_var: dev
-      when: "ifrename is defined and ifrename != False"
+      when: "ifrename | default([], true) | length > 0"
 
-  when: 'ansible_become == True'
+  when: ansible_become | default(false) | bool

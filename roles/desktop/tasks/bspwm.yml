@@ -1,44 +1,38 @@
 # basic host setup
 ---
-- name: 'Build and install bspwm'
-  import_role:
-    name: derbunman.debuild_bspwm
-  tags:
-    - bspwm
-  when: 'ansible_become == True'
-
-- name: "bspwm config"
+- name: "BSPWM config"
   block:
-  - name: "Mkdir {{ user.home }}/.config/bspwm"
-    file:
-      path: "{{ user.home }}/.config/bspwm"
-      state: directory
-      mode: 0700
-      owner: "{{ user.name }}"
-      group: "{{ user.group }}"
+    - name: "Mkdir {{ user.home }}/.config/bspwm"
+      ansible.builtin.file:
+        path: "{{ user.home }}/.config/bspwm"
+        state: directory
+        mode: "0700"
+        owner: "{{ user.name }}"
+        group: "{{ user.group }}"
 
-  - name: "Generate {{ user.home }}/.config/bspwm/bspwmrc"
-    template:
-      src:  bspwmrc.j2
-      dest: "{{ user.home }}/.config/bspwm/bspwmrc"
-      mode: 0700
-      owner: "{{ user.name }}"
-      group: "{{ user.group }}"
+    - name: "Generate {{ user.home }}/.config/bspwm/bspwmrc"
+      ansible.builtin.template:
+        src: bspwmrc.j2
+        dest: "{{ user.home }}/.config/bspwm/bspwmrc"
+        mode: "0700"
+        owner: "{{ user.name }}"
+        group: "{{ user.group }}"
 
-  - name: "Mkdir {{ user.home }}/.config/sxhkd"
-    file:
-      path: "{{ user.home }}/.config/sxhkd"
-      state: directory
-      mode: 0700
-      owner: "{{ user.name }}"
-      group: "{{ user.group }}"
+    - name: "Mkdir {{ user.home }}/.config/sxhkd"
+      ansible.builtin.file:
+        path: "{{ user.home }}/.config/sxhkd"
+        state: directory
+        mode: "0700"
+        owner: "{{ user.name }}"
+        group: "{{ user.group }}"
 
-  - name: "Generate {{ user.home }}/.config/sxhkd/sxhkdrc"
-    template:
-      src:  sxhkdrc.j2
-      dest: "{{ user.home }}/.config/sxhkd/sxhkdrc"
-      mode: 0600
-      owner: "{{ user.name }}"
-      group: "{{ user.group }}"
+    - name: "Generate {{ user.home }}/.config/sxhkd/sxhkdrc"
+      ansible.builtin.template:
+        src: sxhkdrc.j2
+        dest: "{{ user.home }}/.config/sxhkd/sxhkdrc"
+        mode: "0600"
+        owner: "{{ user.name }}"
+        group: "{{ user.group }}"
 
+  become: "{{ ansible_become | default(false) | bool }}"
   become_user: "{{ user.name }}"

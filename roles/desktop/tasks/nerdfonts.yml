@@ -1,19 +1,20 @@
 # Download and install RobotoMono Nerdfonts
 - name: "Download fonts archive"
-  get_url:
-    url: https://github.com/ryanoasis/nerd-fonts/releases/download/v2.0.0/RobotoMono.zip
-    dest: "/tmp/RobotoMono.zip"
+  ansible.builtin.get_url:
+    url: "https://github.com/ryanoasis/nerd-fonts/releases/download/v{{ desktop__nerdfonts_version }}/RobotoMono.zip"
+    dest: "/tmp/RobotoMono-{{ desktop__nerdfonts_version }}.zip"
+    mode: "0644"
+    force: false
 
 - name: "Create font directory"
-  file:
-    path: "{{ '/usr/local/share/fonts/RobotoMono' if ansible_become else '~/.local/share/fonts/RobotoMono' }}"
+  ansible.builtin.file:
+    path: "{{ desktop__nerdfont_dir }}"
     state: directory
+    mode: "0755"
 
 - name: "Unpack fonts archive"
-  unarchive:
-    src: "/tmp/RobotoMono.zip"
-    dest: "{{ '/usr/local/share/fonts/RobotoMono' if ansible_become else '~/.local/share/fonts/RobotoMono' }}"
-    remote_src: yes
-
-- name: "Rebuild font cache"
-  command: fc-cache -fv
+  ansible.builtin.unarchive:
+    src: "/tmp/RobotoMono-{{ desktop__nerdfonts_version }}.zip"
+    dest: "{{ desktop__nerdfont_dir }}"
+    remote_src: true
+  notify: "Rebuild font cache"

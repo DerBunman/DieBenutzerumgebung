@@ -12,5 +12,5 @@ while pgrep -x polybar >/dev/null; do
 done
 
 for m in $(polybar --list-monitors | cut -d":" -f1); do
-	MONITOR=$m polybar --reload i3 &
+	MONITOR=$m polybar --reload bspwm &
 done

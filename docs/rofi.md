@@ -1,107 +1,50 @@
-+!! Keybinding
-+!rofi.kb-primary-paste:               Control+Shift+v,Shift+Insert
-+!! Keybinding
-+!rofi.kb-secondary-paste:             Control+v,Insert
-+!! Keybinding
-+!rofi.kb-clear-line:                  Control+u
-+!! Keybinding
-+!rofi.kb-move-front:                  Control+a
-+!! Keybinding
-+!rofi.kb-move-end:                    Control+e
-+!! Keybinding
-+!rofi.kb-move-word-back:              Alt+b
-+!! Keybinding
-+!rofi.kb-move-word-forward:           Alt+f
-+!! Keybinding
-+!rofi.kb-move-char-back:              Left,Control+b
-+!! Keybinding
-+!rofi.kb-move-char-forward:           Right,Control+f
-+!! Keybinding
-+!rofi.kb-remove-word-back:            Control+Alt+h
-+!! Keybinding
-+!rofi.kb-remove-word-forward:         Control+Alt+d
-+!! Keybinding
-+!rofi.kb-remove-char-forward:         Delete,Control+d
-+!! Keybinding
-+!rofi.kb-remove-char-back:            BackSpace,Control+h
-+!! Keybinding
-+!rofi.kb-accept-entry:                Control+j,Control+m,Return,KP_Enter
-+!! Keybinding
-+!rofi.kb-accept-custom:               Control+Return
-+!! Keybinding
-+!rofi.kb-accept-entry-continue:       Shift+Return
-+!! Keybinding
-+!rofi.kb-mode-next:                   Shift+Right,Control+Tab
-+!! Keybinding
-+!rofi.kb-mode-previous:               Shift+Left,Control+Shift+Tab
-+!! Keybinding
-+!rofi.kb-toggle-case-sensitivity:     grave,dead_grave
-+!! Keybinding
-+!rofi.kb-delete-entry:                Shift+Delete
-+!! Keybinding
-+!rofi.kb-row-left:                    Control+Page_Up
-+!! Keybinding
-+!rofi.kb-row-right:                   Control+Page_Down
-+!! Keybinding
-+!rofi.kb-row-up:                      Up,Control+p,Shift+Tab
-+!! Keybinding
-+!rofi.kb-row-down:                    Down,Control+n
-+!! Keybinding
-+!rofi.kb-row-tab:                     Tab
-+!! Keybinding
-+!rofi.kb-page-prev:                   Page_Up
-+!! Keybinding
-+!rofi.kb-page-next:                   Page_Down
-+!! Keybinding
-+!rofi.kb-row-first:                   Home,KP_Home
-+!! Keybinding
-+!rofi.kb-row-last:                    End,KP_End
-+!! Keybinding
-+!rofi.kb-row-select:                  Control+space
-+!! Keybinding
-+!rofi.kb-cancel:                      Escape
-+!! Keybinding
-+!rofi.kb-custom-1:                    Alt+1
-+!! Keybinding
-+!rofi.kb-custom-2:                    Alt+2
-+!! Keybinding
-+!rofi.kb-custom-3:                    Alt+3
-+!! Keybinding
-+!rofi.kb-custom-4:                    Alt+4
-+!! Keybinding
-+!rofi.kb-custom-5:                    Alt+5
-+!! Keybinding
-+!rofi.kb-custom-6:                    Alt+6
-+!! Keybinding
-+!rofi.kb-custom-7:                    Alt+7
-+!! Keybinding
-+!rofi.kb-custom-8:                    Alt+8
-+!! Keybinding
-+!rofi.kb-custom-9:                    Alt+9
-+!! Keybinding
-+!rofi.kb-custom-10:                   Alt+0
-+!! Keybinding
-+!rofi.kb-custom-11:                   Alt+Shift+1
-+!! Keybinding
-+!rofi.kb-custom-12:                   Alt+Shift+2
-+!! Keybinding
-+!rofi.kb-custom-13:                   Alt+Shift+3
-+!! Keybinding
-+!rofi.kb-custom-14:                   Alt+Shift+4
-+!! Keybinding
-+!rofi.kb-custom-15:                   Alt+Shift+5
-+!! Keybinding
-+!rofi.kb-custom-16:                   Alt+Shift+6
-+!! Keybinding
-+!rofi.kb-custom-18:                   Alt+Shift+8
-+!! Keybinding
-+!rofi.kb-custom-17:                   Alt+Shift+7
-+!! Keybinding
-+!rofi.kb-custom-19:                   Alt+Shift+9
-+!! Keybinding
-+!rofi.key-window:                     
-+!! Keybinding
-+!rofi.key-run:                        
-+!! Keybinding
-+!rofi.key-ssh:
+# Rofi
 
+Rofi is configured with the **rasi** format. The old Xresources-based
+configuration (`rofi.*` entries in `~/.Xresources`) is no longer used.
+
+The desktop role deploys these managed files:
+
+- `~/.config/rofi/config.rasi` from `roles/desktop/templates/config.rasi.j2`
+- `~/.config/rofi/DieBenutzerumgebung.rasi` from
+  `roles/desktop/templates/DieBenutzerumgebung.rasi.j2`
+- `~/.config/rofi_media_menu.conf` from
+  `roles/desktop/templates/rofi_media_menu.conf.j2`
+
+## Migration from Xresources
+
+Old settings map to rasi as follows:
+
+| Old Xresources key                  | New rasi equivalent                         |
+|-------------------------------------|---------------------------------------------|
+| `rofi.font`                         | `configuration { font: "..."; }`            |
+| `rofi.show-icons`                   | `configuration { show-icons: true; }`       |
+| `rofi.modi`                         | `configuration { modi: "window,run,drun"; }`|
+| `rofi.kb-*`                         | `configuration { kb-*: "..."; }`            |
+| `rofi.color-*`, `rofi.bw`, padding  | theme rules in `DieBenutzerumgebung.rasi`   |
+
+A minimal example of the new format:
+
+```rasi
+configuration {
+    font: "RobotoMono Nerd Font Regular 10";
+    show-icons: true;
+    modi: "window,run,drun";
+    kb-primary-paste: "Control+Shift+v,Shift+Insert";
+    kb-secondary-paste: "Control+v,Insert";
+    kb-move-word-back: "Alt+b,Control+Left";
+    kb-move-word-forward: "Alt+f,Control+Right";
+}
+
+@theme "DieBenutzerumgebung"
+```
+
+The managed template keeps most options commented out as a reference; edit
+`roles/desktop/templates/config.rasi.j2` or the theme template and rerun the
+playbook instead of editing the generated files in `~/.config/rofi/`.
+
+## Theme
+
+`DieBenutzerumgebung.rasi` defines the colors and widget styles. The color
+values come from `colors` in `roles/desktop/defaults/main.yml`; the managed
+header marks the generated files as Ansible-owned.

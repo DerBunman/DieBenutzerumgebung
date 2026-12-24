@@ -2,19 +2,20 @@
 ---
 # install all packages needed for the shell
 - name: "Setup shell packages"
-  include: packages.yml
+  ansible.builtin.import_tasks: packages.yml
 
 # Create/Modify users
 - name: "Setup users"
-  include_tasks: users.yml
-  loop: '{{ users }}'
+  ansible.builtin.include_tasks: users.yml
+  loop: "{{ users | default([]) }}"
   loop_control:
     loop_var: user
 
-- include_tasks: dotfiles.yml
+- name: "Setup dotfiles"
+  ansible.builtin.include_tasks: dotfiles.yml
   # only include the dotfiles for the ansible_user, when
   # ansible_become is not True
-  when: 'ansible_become == True or user.name == ansible_user'
-  loop: '{{ users }}'
+  when: "user.name != 'root' and (ansible_become | default(false) | bool or user.name == ansible_user | default(''))"
+  loop: "{{ users | default([]) }}"
   loop_control:
     loop_var: user

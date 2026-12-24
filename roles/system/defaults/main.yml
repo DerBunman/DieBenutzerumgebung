@@ -1,1 +1,3 @@
-
+---
+# Optional list of {mac, name} entries used to create persistent udev rules.
+ifrename: []

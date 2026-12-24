@@ -19,7 +19,7 @@ all:
       - lolcat
 
     # This flag defines whether missing default packages should be ignored
-    ignore_packages: False
+    ignore_packages: false
 
     # these users will be managed by ansible
     # it is mandatory to add the user you have set as ansible user to this list
@@ -32,7 +32,7 @@ all:
         shell: /bin/zsh
         # usermod defines whether the user may be modified if you set
         # this to false, ensure that the login shell is set to zsh.
-        usermod: True
+        usermod: true
         # ssh_keys defines the ssh keys that should be deployed for this user.
         # set to false or just don't define this key to add no keys.
         ssh_keys: |
@@ -166,7 +166,7 @@ all:
   #  \___|_| |_|_|_|\__,_|_|  \___|_| |_(_)
   children:
     # the desktop group will have
-    # the desktop role applied which will install i3
+    # the desktop role applied which will install the desktop environment
     desktop:
       hosts:
         localhorst:

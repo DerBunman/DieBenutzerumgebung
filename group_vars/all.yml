@@ -1,5 +1,5 @@
 ---
-ansible_become: yes
+ansible_become: true
 managed_by_ansible_header: |
   # =====================================
   # << THIS FILE IS MANAGED BY ANSIBLE >>

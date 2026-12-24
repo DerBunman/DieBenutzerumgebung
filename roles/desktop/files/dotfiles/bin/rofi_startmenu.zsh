@@ -50,13 +50,6 @@ if [ "$1" = "Application Categories" ]; then
 	echo "${categories}"
 	echo "quit"
 
-elif [ "${1}" = "Show i3 keymap" ]; then
-	{
-		i3keys web 8080 & 
-		sleep 3 && $BROWSER http://localhost:8080
-	} &
-	killall rofi
-
 elif [ "${1[1]}" = "»" ]; then
 	xdotool search --class rofi key --delay 0 --clearmodifiers 'Control+Alt+space'
 	xdotool search --class rofi type --delay 1 "${1:2}"
@@ -72,6 +65,5 @@ else
 	echo -en "\0message\x1fSpecial <b>bold</b> message\n"
 
 	echo -en "Application Categories\0icon\x1ffolder\n"
-	echo -en "Show i3 keymap\0icon\x1ffolder\n"
 	
 fi

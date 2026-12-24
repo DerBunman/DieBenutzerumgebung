@@ -10,7 +10,7 @@
 # get the compaudit messages
 if [ $UID -eq 0 ]; then
 	autoload -U compinit
-	compinit -i -u -d ~/.zplug/zcompdump
+	compinit -i -u -d ~/.zgen/zcompdump
 	compinit() {
 		notify-send compinit -- "$*"
 	}
