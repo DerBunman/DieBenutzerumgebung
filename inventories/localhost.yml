@@ -13,7 +13,7 @@ all:
         group: users
         groups: adm,sudo
         shell: /bin/zsh
-        usermod: True
+        usermod: true
         ssh_keys: |
           # place ssh keys here
 
@@ -23,12 +23,12 @@ all:
 
   hosts:
     localhost:
-      ansible_become: yes
+      ansible_become: true
       ansible_connection: local
 
   children:
     # the desktop group will have
-    # the desktop role applied which will install i3
+    # the desktop role applied which will install the desktop environment
     desktop:
       hosts:
         localhost:

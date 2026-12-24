@@ -24,7 +24,8 @@ ignore_packages: False
 ```
 
 ### ifrename
-Creates a udev rule for each mac/name pair so that the interface will be named as defined.
+Creates a legacy udev rule for each mac/name pair so that the interface will be named as defined.
+Modern Debian systems normally use predictable interface names; leave this empty unless you really need it.
 ```yaml
 ifrename:
   - mac: "60:67:20:5e:05:38"
@@ -87,6 +88,32 @@ While it is only semantics, you should only put keyboard commands here.
 desktop__setxkbmap_script: |
   setxkbmap -rules evdev -model evdev -layout us -variant altgr-intl
   setxkbmap -option caps:none
+```
+
+### desktop__install_oomox
+Legacy opt-in. The default theme is generated from the central `colors` palette
+(GTK3/4 override CSS, GTK2 gtkrc) and needs no oomox. If enabled, the playbook
+tries to install the old upstream `.deb`; the oomox build steps only run when
+`oomox-cli` is available.
+```yaml
+desktop__install_oomox: false
+```
+
+### colors
+Central color palette used by Xresources, polybar, rofi, dunst, bspwm, GTK
+theme overrides and oomox templates. Change colors here, not in individual
+templates.
+```yaml
+colors:
+  blue1: 8abeb7
+  background: 282828
+  foreground: d5d5d5
+```
+
+### desktop__nerdfonts_version
+Version of the RobotoMono Nerd Fonts archive downloaded from GitHub.
+```yaml
+desktop__nerdfonts_version: "3.5.1"
 ```
 
 ## Desktop / Polybar

@@ -1,15 +1,23 @@
 # basic host setup
 ---
+- name: Ensure update-motd directory exists
+  ansible.builtin.file:
+    path: /etc/update-motd.d
+    state: directory
+    mode: "0755"
+    owner: root
+    group: root
+
 - name: Setup update-motd script
-  template:
+  ansible.builtin.template:
     src: 01-custom.j2
     dest: /etc/update-motd.d/01-custom
-    mode: 0755
+    mode: "0755"
     owner: root
     group: root
 
 - name: Remove unwanted motd files
-  file:
+  ansible.builtin.file:
     path:
       - /etc/motd
       - /etc/update-motd.d/00-header

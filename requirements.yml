@@ -1,5 +1,4 @@
 ---
-- src: derbunman.debuild
-- src: derbunman.debuild_rofi
-- src: derbunman.debuild_polybar
-- src: derbunman.debuild_bspwm
+collections:
+  - name: ansible.posix
+    version: ">=1.5.4"

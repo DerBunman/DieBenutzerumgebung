@@ -1,0 +1,180 @@
+/*
+{{ managed_by_ansible_header }}
+*/
+
+/* Palette overrides for the Adwaita-dark base theme. */
+@define-color theme_bg_color #{{ colors.background }};
+@define-color theme_fg_color #{{ colors.foreground }};
+@define-color theme_base_color #{{ colors.black1 }};
+@define-color theme_text_color #{{ colors.white1 }};
+@define-color theme_selected_bg_color #{{ colors.blue1 }};
+@define-color theme_selected_fg_color #{{ colors.background }};
+@define-color insensitive_bg_color #{{ colors.background }};
+@define-color insensitive_fg_color #{{ colors.black2 }};
+@define-color insensitive_base_color #{{ colors.black1 }};
+@define-color theme_unfocused_fg_color #{{ colors.foreground }};
+@define-color theme_unfocused_text_color #{{ colors.white1 }};
+@define-color theme_unfocused_bg_color #{{ colors.background }};
+@define-color theme_unfocused_base_color #{{ colors.black1 }};
+@define-color theme_unfocused_selected_bg_color #{{ colors.blue1 }};
+@define-color theme_unfocused_selected_fg_color #{{ colors.background }};
+@define-color unfocused_insensitive_color #{{ colors.black2 }};
+@define-color borders #{{ colors.black2 }};
+@define-color unfocused_borders #{{ colors.black2 }};
+@define-color warning_color #{{ colors.yellow1 }};
+@define-color error_color #{{ colors.red1 }};
+@define-color success_color #{{ colors.green1 }};
+@define-color wm_title #{{ colors.foreground }};
+@define-color wm_unfocused_title #{{ colors.white2 }};
+@define-color wm_highlight #{{ colors.black2 }};
+@define-color wm_bg #{{ colors.black1 }};
+@define-color wm_unfocused_bg #{{ colors.background }};
+@define-color content_view_bg #{{ colors.black1 }};
+@define-color text_view_bg #{{ colors.black1 }};
+@define-color placeholder_text_color #{{ colors.black2 }};
+
+window,
+.background {
+    background-color: #{{ colors.background }};
+    color: #{{ colors.foreground }};
+}
+
+.view,
+iconview,
+.view text,
+textview text {
+    background-color: #{{ colors.black1 }};
+    color: #{{ colors.white1 }};
+}
+
+selection,
+*:selected,
+.view:selected,
+.view:selected:focus,
+.view text:selected,
+textview text:selected {
+    background-color: #{{ colors.blue1 }};
+    color: #{{ colors.background }};
+}
+
+headerbar,
+.titlebar,
+headerbar:backdrop,
+.titlebar:backdrop {
+    background-color: #{{ colors.black1 }};
+    color: #{{ colors.foreground }};
+    border-color: #{{ colors.black2 }};
+}
+
+button {
+    background-color: #{{ colors.black2 }};
+    color: #{{ colors.white1 }};
+    border-color: #{{ colors.black1 }};
+}
+
+button:hover {
+    background-color: #{{ colors.blue2 }};
+    color: #{{ colors.white1 }};
+}
+
+button:active,
+button:checked {
+    background-color: #{{ colors.blue1 }};
+    color: #{{ colors.background }};
+}
+
+button:disabled {
+    background-color: #{{ colors.background }};
+    color: #{{ colors.black2 }};
+}
+
+entry,
+spinbutton,
+searchbar entry,
+combobox button {
+    background-color: #{{ colors.black1 }};
+    color: #{{ colors.white1 }};
+    border-color: #{{ colors.black2 }};
+}
+
+entry:focus,
+spinbutton:focus {
+    border-color: #{{ colors.blue1 }};
+}
+
+menubar,
+menu,
+.menu,
+popover,
+.popover {
+    background-color: #{{ colors.background }};
+    color: #{{ colors.foreground }};
+    border-color: #{{ colors.black2 }};
+}
+
+menuitem:hover,
+menu menuitem:hover {
+    background-color: #{{ colors.blue1 }};
+    color: #{{ colors.background }};
+}
+
+tooltip {
+    background-color: #{{ colors.black1 }};
+    color: #{{ colors.white1 }};
+    border-color: #{{ colors.black2 }};
+}
+
+notebook tab {
+    background-color: #{{ colors.black1 }};
+    color: #{{ colors.foreground }};
+}
+
+notebook tab:checked {
+    background-color: #{{ colors.background }};
+    color: #{{ colors.white1 }};
+    border-color: #{{ colors.blue1 }};
+}
+
+scrollbar slider {
+    background-color: #{{ colors.black2 }};
+}
+
+scrollbar slider:hover {
+    background-color: #{{ colors.blue1 }};
+}
+
+progressbar progress,
+levelbar block.filled,
+scale highlight {
+    background-color: #{{ colors.blue1 }};
+}
+
+switch:checked {
+    background-color: #{{ colors.blue1 }};
+    color: #{{ colors.background }};
+}
+
+check:checked,
+radio:checked {
+    background-color: #{{ colors.blue1 }};
+    color: #{{ colors.background }};
+}
+
+VteTerminal,
+TerminalScreen,
+vte-terminal {
+    padding: 0px 0px 0px 0px;
+    -VteTerminal-inner-border: 0px 0px 0px 0px;
+}
+
+/* remove window title from Client-Side Decorations */
+.solid-csd headerbar .title {
+    font-size: 0;
+}
+
+/* hide extra window decorations/double border */
+window decoration {
+    margin: 0;
+    border: none;
+    padding: 0;
+}

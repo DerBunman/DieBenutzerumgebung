@@ -27,43 +27,47 @@ More informations on [xkeys.zsh can be found here](docs/xkeys.zsh.md).
 ## Unified themes and style for:
 
   - bspwm & polybar
-  - GTK2 (based on oomox and Numix)
-  - GTK3 (based on oomox and Numix)
+  - GTK2 (generated gtkrc from the central color palette)
+  - GTK3/GTK4 (Adwaita-dark base with generated palette overrides)
+  - Icons (Numix)
   - Shell/Terminal
 
 More informations on [theming and styling can be found here](docs/style.md).
 
-The GTK themes and icons are generated on the fly using oomox.
-
-Also note, that the oomox sources are included so you are able to customize the theme.
+The GTK themes are generated from the central `colors` palette as small Ansible
+templates (GTK3/4 override CSS and a GTK2 gtkrc). `oomox` is only kept as an
+opt-in legacy workflow (`desktop__install_oomox: false` by default) and is not
+required for a working desktop.
 
 ### Preconfigured applications and packages:
-* [bspwm](https://github.com/baskerville/bspwm)
+* [bspwm](https://github.com/baskerville/bspwm) (from Debian packages)
+* [sxhkd](https://github.com/baskerville/sxhkd)
 * [zsh](https://www.zsh.org/) powered by [zgen](https://github.com/tarjoilija/zgen) and the plugins listed [here](roles/common/files/dotfiles/.zshrc.zgen).
 * [vim](https://www.vim.org/) powered by [vim-plug](https://github.com/junegunn/vim-plug) and the plugins listed [here](roles/common/files/dotfiles/.vim/vimrc_plug.vim).
-* [polybar](https://github.com/jaagr/polybar)
+* [polybar](https://github.com/polybar/polybar) (from Debian packages)
+* [rofi](https://github.com/davatorium/rofi) (from Debian packages)
 * [nerdfonts](https://nerdfonts.com/)
 * [dunst](https://dunst-project.org/)
 * [gtk3 theme](https://www.gtk.org/)
 * [feh](https://github.com/derf/feh)
 * [ranger](https://github.com/ranger/ranger)
 * [udiskie](https://github.com/coldfix/udiskie)
-* [urxvt](https://sourceforge.net/projects/rxvt/)
-* [compton](https://github.com/chjj/compton)
+* [urxvt](https://sourceforge.net/projects/rxvt/) (`rxvt-unicode`)
+* [picom](https://github.com/yshui/picom)
 * ssh-client including ssh-agent
 * top
 
 # Installation
 
 ## Compatible distributions
-- Debian >=10
-- Ubuntu >=18.04 and Linux Mint 19.1 Tessa (which uses Ubuntu 18.04 as base) should also work.
-  - When using Ubuntu 18.04 you'll have to install ansible via PIP, because the one shipped with 18.04 is too old.
-- Other Debian based distributions should work too. You may have to change the sources.
+- Current Debian (`forky`/`sid`)
+- Requires `ansible-core >= 2.16`
+- Legacy Ubuntu 18.04/Debian 10 support was dropped. The old external
+  `derbunman.debuild*` roles are no longer used; `rofi`, `polybar`, `bspwm`,
+  `sxhkd` and `picom` come from Debian packages.
 
 ## Examples
 ### Basic install (like in the video)
-These instructions have been tested on Ubuntu 19.10.
 
 #### First we ensure that ansible and git are installed.
 ```sh
@@ -74,7 +78,10 @@ sudo apt-get install ansible git
 ```sh
 test -e ~/.ansible_vault_password || openssl rand -base64 20 > ~/.ansible_vault_password
 chmod 400 ~/.ansible_vault_password
+export ANSIBLE_VAULT_PASSWORD_FILE=~/.ansible_vault_password
 ```
+Add the `export` line to your shell profile if you want to avoid repeating it.
+`secrets.yml` is optional; the playbook runs without it.
 
 #### Then you can clone the repository.
 ```sh
@@ -101,7 +108,7 @@ cd ..
 cp secrets.example.yml secrets.yml
 ansible-vault encrypt secrets.yml
 ansible-vault edit secrets.yml
-ansible-galaxy install -r requirements.yml
+ansible-galaxy collection install -r requirements.yml
 ```
 
 #### Finally run the ansible playbook.
@@ -115,6 +122,7 @@ Done. Just logout and login again using the bspwm session.
 ```sh
 cd ~/DieBenutzerumgebung/
 git pull
+ansible-galaxy collection install -r requirements.yml
 ansible-playbook playbook.yml --ask-become-pass
 ```
 

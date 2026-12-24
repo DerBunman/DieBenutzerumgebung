@@ -9,7 +9,7 @@ common__default_packages:
   - exuberant-ctags
   - figlet
   - net-tools
-  - p7zip-full
+  - 7zip
   - pass
   - powerline
   - pv
@@ -42,8 +42,8 @@ users:
     # if set to True, the users will not be added or managed by ansible.
     # this is useful, when your user isn't local. eg: ldap/active directory
     # default is False
-    usermod: False
-    ssh_keys: False
+    usermod: false
+    ssh_keys: false
 
 common__dotfiles_executable:
   - bin/serve_via_http.sh

@@ -43,7 +43,6 @@ Plug 'ryanoasis/vim-devicons'
 Plug 'sbdchd/vim-shebang'
 Plug 'vimwiki/vimwiki'
 Plug 'drmikehenry/vim-fontsize'
-Plug 'PotatoesMaster/i3-vim-syntax'
 Plug 'vim-scripts/EnhCommentify.vim' " dependency for my figlet script
 
 Plug 'pearofducks/ansible-vim'

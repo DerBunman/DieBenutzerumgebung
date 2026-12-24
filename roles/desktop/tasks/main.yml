@@ -1,46 +1,53 @@
 # basic host setup
 ---
 - name: "Setup default x11 packages"
-  include: packages.yml
+  ansible.builtin.import_tasks: packages.yml
 
 - name: "Setup desktop dotfiles"
-  include: dotfiles.yml
-  when: 'user.name != "root"'
-  loop: '{{ users }}'
+  ansible.builtin.include_tasks: dotfiles.yml
+  when: "user.name != 'root' and (ansible_become | default(false) | bool or user.name == ansible_user | default(''))"
+  loop: "{{ users | default([]) }}"
   loop_control:
     loop_var: user
 
 - name: "Generate setxkbmap_script"
-  template:
-    src:  setxkbmap_script.j2
+  ansible.builtin.template:
+    src: setxkbmap_script.j2
     dest: "{{ user.home }}/bin/autostart/always/setxkbmap_script"
-    mode: 0700
-  when: 'user.name != "root" and (ansible_become == True or user.name == ansible_user)'
-  loop: '{{ users }}'
+    owner: "{{ user.name }}"
+    group: "{{ user.group }}"
+    mode: "0755"
+  become: "{{ ansible_become | default(false) | bool }}"
+  become_user: "{{ user.name }}"
+  when: "user.name != 'root' and (ansible_become | default(false) | bool or user.name == ansible_user | default(''))"
+  loop: "{{ users | default([]) }}"
   loop_control:
     loop_var: user
 
 - name: "Generate wallpaper.sh"
-  template:
-    src:  wallpaper.sh.j2
+  ansible.builtin.template:
+    src: wallpaper.sh.j2
     dest: "{{ user.home }}/bin/autostart/always/wallpaper.sh"
-    mode: 0700
-  when: 'user.name != "root" and (ansible_become == True or user.name == ansible_user)'
-  loop: '{{ users }}'
+    owner: "{{ user.name }}"
+    group: "{{ user.group }}"
+    mode: "0755"
+  become: "{{ ansible_become | default(false) | bool }}"
+  become_user: "{{ user.name }}"
+  when: "user.name != 'root' and (ansible_become | default(false) | bool or user.name == ansible_user | default(''))"
+  loop: "{{ users | default([]) }}"
   loop_control:
     loop_var: user
 
-- name: "Setup i3 and needed tools"
+- name: "Setup fonts"
   tags:
-    i3
-  include: i3.yml
+    - fonts
+  ansible.builtin.import_tasks: fonts.yml
 
 - name: "Setup bspwm and sxhkd"
   tags:
-    bspwm
-  include: bspwm.yml
-  when: 'user.name != "root"'
-  loop: '{{ users }}'
+    - bspwm
+  ansible.builtin.include_tasks: bspwm.yml
+  when: "user.name != 'root' and (ansible_become | default(false) | bool or user.name == ansible_user | default(''))"
+  loop: "{{ users | default([]) }}"
   loop_control:
     loop_var: user
-

@@ -3,7 +3,7 @@
 - name: "Adding/Modifying users."
   block:
     - name: "Add the real users"
-      user:
+      ansible.builtin.user:
         home: '{{ user.home }}'
         name: '{{ user.name }}'
         comment: '{{ user.comment | default("") }}'
@@ -12,13 +12,17 @@
         shell: '{{ user.shell }}'
         # update_password: on_create
         # password: "{{ lookup('password', '/tmp/passwordfile.{{ user.name }} chars=ascii_letters,digits,hexdigits,punctuation') }}"
-        append: yes
-      when: 'user.usermod is defined and user.usermod == True'
-  when: 'ansible_become == True'
+        append: true
+      when: "user.usermod | default(false) | bool"
+  when: ansible_become | default(false) | bool
 
 - name: "Add the users authorized_keys"
-  authorized_key:
+  ansible.posix.authorized_key:
     state: present
     user: '{{ user.name }}'
     key: "{{ user.ssh_keys }}"
-  when: 'user.ssh_keys is defined and user.ssh_keys != False'
+  when: >-
+    user.ssh_keys is defined and
+    user.ssh_keys is not sameas false and
+    (user.ssh_keys | string | trim | length > 0) and
+    (ansible_become | default(false) | bool or user.name == ansible_user | default(''))

@@ -4,37 +4,46 @@
 #
 # this role is mandatory for
 # all other roles.
-- hosts: all
+- name: Configure system base
+  hosts: all
   tags:
     - system
   roles:
     - system
 
-- hosts: all
+- name: Configure common shell and user dotfiles
+  hosts: all
   pre_tasks:
     - name: "Checking for secrets.yml."
-      local_action: stat path=secrets.yml
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/secrets.yml"
+      delegate_to: localhost
+      become: false
       register: secrets_stat
     - name: "Loading passwords and other secrets."
-      include_vars:
-        file: secrets.yml
-      when: secrets_stat.stat.exists == true
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/secrets.yml"
+      when: secrets_stat.stat.exists
   tags:
     - common
   roles:
     - common
 
-# this role setups the i3 desktop including
-# polybar and rofi (these will be build)
-- hosts: desktop
+# this role sets up the bspwm desktop including
+# polybar and rofi from distribution packages
+- name: Configure desktop environment
+  hosts: desktop
   pre_tasks:
     - name: "Checking for secrets.yml."
-      local_action: stat path=secrets.yml
+      ansible.builtin.stat:
+        path: "{{ playbook_dir }}/secrets.yml"
+      delegate_to: localhost
+      become: false
       register: secrets_stat
     - name: "Loading passwords and other secrets."
-      include_vars:
-        file: secrets.yml
-      when: secrets_stat.stat.exists == true
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/secrets.yml"
+      when: secrets_stat.stat.exists
   tags:
     - desktop
   roles:

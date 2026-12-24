@@ -1,0 +1,8 @@
+---
+# The project intentionally uses its established variable names
+# (users, colors, polybar__*, env_*) and older task key ordering.
+skip_list:
+  - var-naming
+  - key-order
+  - name[template]
+  - yaml[line-length]
